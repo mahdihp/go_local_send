@@ -1,14 +1,35 @@
 package main
 
 import (
-	"fmt"
+	tea "github.com/charmbracelet/bubbletea"
+
+	"go_local_send/internal/peer"
+	"go_local_send/internal/tui"
 )
 
 func main() {
-	s := "gopher"
-	fmt.Println("Hello and welcome, %s!", s)
 
-	for i := 1; i <= 5; i++ {
-		fmt.Println("i =", 100/i)
+	peers := []*peer.Peer{
+
+		{
+			Name: "PC-1",
+			IP:   "192.168.1.10",
+			Port: 8080,
+		},
+
+		{
+			Name: "Laptop",
+			IP:   "192.168.1.20",
+			Port: 8081,
+		},
 	}
+
+	program := tea.NewProgram(
+		tui.New(peers),
+	)
+
+	if _, err := program.Run(); err != nil {
+		panic(err)
+	}
+
 }

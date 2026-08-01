@@ -44,3 +44,17 @@ func (m *Manager) Update(p *Peer) {
 
 	m.Peers[p.ID] = p
 }
+
+func (m *Manager) List() []*Peer {
+
+	m.mu.RLock()
+	defer m.mu.RUnlock()
+
+	result := make([]*Peer, 0, len(m.Peers))
+
+	for _, p := range m.Peers {
+		result = append(result, p)
+	}
+
+	return result
+}
